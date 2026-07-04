@@ -1,0 +1,178 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --surface-hover: #243044;
+  --border: #2d3a4f;
+  --text: #e8edf4;
+  --text-muted: #8b9cb3;
+  --accent-us: #3b82f6;
+  --accent-chennai: #f59e0b;
+  --glow-us: rgba(59, 130, 246, 0.15);
+  --glow-chennai: rgba(245, 158, 11, 0.15);
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(245, 158, 11, 0.08), transparent);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.clocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.clock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.clock-card--us {
+  box-shadow: 0 0 40px var(--glow-us);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.clock-card--chennai {
+  box-shadow: 0 0 40px var(--glow-chennai);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.clock-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.clock-card__flag {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.clock-card__meta {
+  flex: 1;
+}
+
+.clock-card__city {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.clock-card__zone {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 0.125rem;
+}
+
+.clock-card__time {
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.clock-card--us .clock-card__time {
+  color: var(--accent-us);
+}
+
+.clock-card--chennai .clock-card__time {
+  color: var(--accent-chennai);
+}
+
+.clock-card__date {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.us-zones {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1.5rem;
+}
+
+.us-zone {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.us-zone__label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.us-zone__time {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.footer p {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .clock-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .us-zones {
+    grid-template-columns: 1fr;
+  }
+}
